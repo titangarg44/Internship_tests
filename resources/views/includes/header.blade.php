@@ -7,7 +7,7 @@
                 <a class="flex items-center justify-center text-xl font-medium tracking-wide text-gray-800
         no-underline hover:no-underline font-title" href="#" title="" aria-label="store logo">
                     <img
-                        src="{{ asset("images/logo.svg") }}"
+                        src="{{ asset("images/magebit_logo.svg") }}"
                         title="" alt="" width="189" height="53">
                 </a>
             </div>

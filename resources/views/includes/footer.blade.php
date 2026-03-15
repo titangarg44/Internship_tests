@@ -66,7 +66,7 @@
                     </a>
                     <p>
                         <small class="text-sm text-gray-800 sm:ml-6 sm:mt-0 mt-4">
-                            © 2023 Copyright
+                            © 2023 Magebit Ltd.
                         </small>
                     </p>
                 </div>

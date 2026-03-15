@@ -1,21 +1,19 @@
 <?php
 
-use App\Http\Controllers\AccountController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\AuthController; // <--- MAKE SURE THIS LINE IS HERE
 
-/*
-|--------------------------------------------------------------------------
-| Web Routes
-|--------------------------------------------------------------------------
-|
-| Here is where you can register web routes for your application. These
-| routes are loaded by the RouteServiceProvider within a group which
-| contains the "web" middleware group. Now create something great!
-|
-*/
+Route::get('/', function () { return view('page.account'); })->name('home');
 
-Route::get('/', [AccountController::class, 'index'])->name('index');
-Route::post('/login', [AccountController::class, 'login'])->name('login');
-Route::get('/logout', [AccountController::class, 'logout'])->name('logout');
-Route::post('/register', [AccountController::class, 'register'])->name('register');
-Route::get('/success', [AccountController::class, 'success'])->name('success');
+// These lines need the AuthController to be imported above
+Route::post('/login', [AuthController::class, 'login']);
+Route::post('/register', [AuthController::class, 'register']);
+Route::get('/logout', [AuthController::class, 'logout']);
+
+Route::get('/success', function () {
+    if (!auth()->check()) return redirect('/');
+    return view('page.success', [
+        'firstname' => auth()->user()->firstname,
+        'lastname' => auth()->user()->lastname
+    ]);
+});
